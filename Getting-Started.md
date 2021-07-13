@@ -3,7 +3,8 @@ To get started with chamberlain, first you will need to host and populate the da
 Once your database is ready, you will need to edit an environment file with the location and credentials of your database for chamberlain to use.
 1. Create a file called `.env` in the top level directory of the chamberlain repo if you do not already have one.
 2. Enter the following lines into the file:
-```MYSQL_HOST= "{endpoint}"
+```
+MYSQL_HOST= "{endpoint}"
 MYSQL_PORT= {port}
 MYSQL_USER= "{username}"
 MYSQL_PASSWORD= "{password}"
