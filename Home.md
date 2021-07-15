@@ -14,3 +14,16 @@ MYSQL_DB= "{database name}"
 ```
 
 Now you are ready to run chamberlain. Currently, chamberlain is being run locally for testing - it has not yet been deployed anywhere. You can run the server locally by running `python wsgi.py` in the terminal, after navigating to the top level directory of the chamberlain repo.
+
+To submit a workflow, send the following `POST` request to your chamberlain server:
+```
+{
+    "workflow_name": "{some unique name (you will see an error if your workflow name already exists)}",
+    "party_count": {number of parties},
+    "party_list": [{list of party IDs}],
+    "dataset_id": "{datasetId to run workflow over}",
+    "operation": "{operation to run (e.g. "sum")}"
+}
+```
+
+
