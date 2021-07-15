@@ -40,8 +40,8 @@ Before running chamberlain, you will need to host and populate a database for it
 | {unique string}                | {ID of dataset}       | {internal ID workflow}|
 
 `storageRelationships` (which cardinal servers have access to which datasets):
-| storageRelationshipId (STRING) | datasetId (STRING)    | cardinalId1 (STRING) | cardinalId2 (STRING) | cardinalId3 (STRING) |
-| ------------------------------ | --------------------- | -------------------- | -------------------- | -------------------- |
+| storageRelationshipId (STRING) | datasetId (STRING)    | cardinalId1 (STRING)           | cardinalId2 (STRING)           | cardinalId3 (STRING)       |
+| ------------------------------ | --------------------- | ------------------------------ | ------------------------------ | ------------------------------- |
 | {unique string}                | {ID of dataset}       | {internal ID of cardinal PID 1}| {internal ID of cardinal PID 3}| {internal ID of cardinal PID 3}|
 
 3. For **each** of these tables, prepare a **separate .csv or .xlsx file** where the headers match the table's column names, that includes all the rows you would like to include in the database. The `cardinals` and `storageRelationship` tables are especially important for running workflows with cardinal. `cardinals` should be filled in or updated with the IPs of your active deployments of cardinal.
