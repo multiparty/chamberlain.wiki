@@ -49,11 +49,11 @@ Before running chamberlain, you will need to host and populate a database for it
 
 **.env file:**
 ```
-MYSQL_HOST= "{sql host/IP}"
-MYSQL_PORT= = {port number}
-MYSQL_USER= "{sql username}"
-MYSQL_PASSWORD= "{sql password}"
-MYSQL_DB= "{database naem}"
+MYSQL_HOST= "{endpoint}"
+MYSQL_PORT= {port}
+MYSQL_USER= "{username}"
+MYSQL_PASSWORD= "{password}"
+MYSQL_DB= "{database name}"
 ```
 
 **Populate command:** `python csv_script.py {path_to_csv}`
