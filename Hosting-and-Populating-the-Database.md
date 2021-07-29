@@ -20,29 +20,29 @@ Before running chamberlain, you will need to host and populate a database for it
 2. The following are the tables that will be created:
 
 `cardinals` (all existing cardinal servers and their internal IDs):
-| cardinalId (STRING) | cardinalIp (STRING)   |
-| ------------------- | ----------------------|
-| {some unique string}| {IP address/host name}|
+| cardinalId (STRING) | cardinalIp (STRING)   | description (STRING)     |
+| ------------------- | ----------------------| ------------------------ |
+| {some unique string}| {IP address/host name}| {some description string}|
 
 `datasets` (all available datasets and their schemas):
-| datasetId (STRING)  | datasetSchema (STRING)                   |
-| ------------------- | ---------------------------------------- |
-| {some unique string}| {comma-separated column names of dataset}|
+| id (INT)            | pid (INT)      | datasetId (STRING) | datasetSchema (STRING)                   | sourceBucket (STRING)  | sourceKey (STRING)   | backend (STRING) | parameters {STRING}                    | description (STRING)       |
+| ------------------- | -------------- |------------------- | ---------------------------------------- | ---------------------  | ---------------------| ---------------- | -------------------------------------- | -------------------------- |
+| {unique id of entry}| {party number} |{some unique string}| {comma-separated column names of dataset}| {cloud provider bucket}| {data path on bucket}|  {name of backend}| {comma separated string of parameters} |{dataset description string}| 
 
 `workflow` (all available workflows):
-| workflowId (STRING) | operationName (STRING)        |
-| ------------------- | ------------------------------|
-| {unique string}     | {which operation (e.g. "sum")}|
+| id (INT)            | workflowId (STRING) | operationName (STRING)        | datasetId (STRING) | sourceBucket (STRING)  | sourceKey (STRING)    | description        |
+| ------------------- | ------------------- | ------------------------------|------------------- | ---------------------  | --------------------- | ----------------------- |
+| {unique id of entry}| {unique string}     | {which operation (e.g. "sum")}|{some unique string}| {cloud provider bucket}| {data path on bucket} | {some description string}|
 
 `workflowRelationships` (which workflows can be run on which datasets):
-| workflowRelationshipId (STRING)| datasetId (STRING)    | workflowId (STRING)   |
-| ------------------------------ | --------------------- | --------------------  |
-| {unique string}                | {ID of dataset}       | {internal ID workflow}|
+| workflowRelationshipId (STRING)| datasetId (STRING)    | workflowId (STRING)   | description (STRING)    |
+| ------------------------------ | --------------------- | --------------------  | ----------------------- |
+| {unique string}                | {ID of dataset}       | {internal ID workflow}|{some description string}|
 
 `storageRelationships` (which cardinal servers have access to which datasets):
-| storageRelationshipId (STRING) | datasetId (STRING)    | cardinalId1 (STRING)           | cardinalId2 (STRING)           | cardinalId3 (STRING)       |
-| ------------------------------ | --------------------- | ------------------------------ | ------------------------------ | ------------------------------- |
-| {unique string}                | {ID of dataset}       | {internal ID of cardinal PID 1}| {internal ID of cardinal PID 3}| {internal ID of cardinal PID 3}|
+| storageRelationshipId (STRING) | datasetId (STRING)    | cardinals (STRING)                     | description (STRING)     |      
+| ------------------------------ | --------------------- | -------------------------------------- | ------------------------ | 
+| {unique string}                | {ID of dataset}       | {comma separated string of cardinalIds}| {some description string}| 
 
 3. For **each** of these tables, prepare a **separate .csv or .xlsx file** where the headers match the table's column names, that includes all the rows you would like to include in the database. The `cardinals` and `storageRelationship` tables are especially important for running workflows with cardinal. `cardinals` should be filled in or updated with the IPs of your active deployments of cardinal.
 4. Open a terminal and make sure you are in the top level directory of the chamberlain repo. Make sure you have a .env file here, filled out as shown below and then run the following command on each of your .csv/.xlsx files to populate the database:
