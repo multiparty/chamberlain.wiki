@@ -125,7 +125,7 @@ request format:
   "sourceBucket":"bucket-name",
   "sourceKey":"path/to/data/",
   "backend":"backend-name",
-  "parameters":"comma,separated,parameters",
+  "parameters":"{ "bigNumber": False, "negativeNumber":False, "fixedPoint":False, "integerDigits":0, "decimalDigits": 0, "ZP": 16777729}", # stringified dict of parameters
   "description":"some description"
 }
 ```
