@@ -39,7 +39,11 @@ request format:
 ```
 {
   "worklowId":"WK103",
-  "operationName": "SUM"
+  "operationName": "SUM",
+  "datasetId":"HRI0",
+  "sourceBucket":"test-bucket",
+  "sourceKey":"some/path/here",
+  "description":"some description"
 }
 ```
 response: 
@@ -115,8 +119,14 @@ This will insert into the `datasets` table in the database
 request format: 
 ```
 {
-  "datasetId":"HRI007",
-  "datasetSchema": "age,height,dob"
+  "pid": 1,
+  "datasetId":"HRI101",
+  "datasetSchema": "age,location,height",
+  "sourceBucket":"bucket-name",
+  "sourceKey":"path/to/data/",
+  "backend":"backend-name",
+  "parameters":"comma,separated,parameters",
+  "description":"some description"
 }
 ```
 response: 
@@ -172,7 +182,7 @@ response:
 
 * #### `DELETE` 
 
-This will delete the entry with the `datasetId` in the `datasets` table in the database. 
+This will delete the entries with the `datasetId` in the `datasets` table in the database. 
 
 response: 
 ```
@@ -193,7 +203,8 @@ request format:
 ```
 {
   "cardinalId":"cardinal007",
-  "cardinalIp": "12.334.56.78"
+  "cardinalIp": "12.334.56.78",
+  "description": "some description"
 }
 ```
 response: 
@@ -272,7 +283,8 @@ request format:
 {
   "workflowRelationshipId":"WR007",
   "datasetId": "HRI001",
-  "workflowId": "WK103"
+  "workflowId": "WK103",
+  "description": "some description"
 }
 ```
 response: 
@@ -351,9 +363,8 @@ request format:
 {
   "storageRelationshipId":"ST007",
   "datasetId": "HRI001",
-  "cardinalId1": "cardinal001",
-  "cardinalId2": "cardinal011"
-  "cardinalId3": "cardinal002"
+  "cardinals":"cardinal023,cardinal346,cardinal541",
+  "description":"some description""
 }
 ```
 response: 
@@ -384,10 +395,7 @@ request format:
 ```
 {
   "storageRelationshipId":"ST007",
-  "datasetId": "HRI001",
-  "cardinalId1": "cardinal001",
-  "cardinalId2": "cardinal011"
-  "cardinalId3": "cardinal002"
+  "datasetId": "HRI001"
 }
 ```
 response: 
