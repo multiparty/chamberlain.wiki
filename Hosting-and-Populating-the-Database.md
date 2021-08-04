@@ -25,9 +25,9 @@ Before running chamberlain, you will need to host and populate a database for it
 | {some unique string}| {IP address/host name}| {some description string}|
 
 `datasets` (all available datasets and their schemas):
-| id (INT)            | pid (INT)      | datasetId (STRING) | datasetSchema (STRING)                   | sourceBucket (STRING)  | sourceKey (STRING)   | backend (STRING) | parameters {STRING}                    | description (STRING)       |
-| ------------------- | -------------- |------------------- | ---------------------------------------- | ---------------------  | ---------------------| ---------------- | -------------------------------------- | -------------------------- |
-| {unique id of entry}| {party number} |{some unique string}| {comma-separated column names of dataset}| {cloud provider bucket}| {data path on bucket}|  {name of backend}| {comma separated string of parameters} |{dataset description string}| 
+| id (INT)            | pid (INT)      | datasetId (STRING) | datasetSchema (STRING)                   | backend (STRING) | parameters {STRING}                    | description (STRING)       |
+| ------------------- | -------------- |------------------- | ---------------------------------------- | ---------------- | -------------------------------------- | -------------------------- |
+| {unique id of entry}| {party number} |{some unique string}| {comma-separated column names of dataset}| {name of backend}| {comma separated string of parameters} |{dataset description string}| 
 
 `workflow` (all available workflows):
 | id (INT)            | workflowId (STRING) | operationName (STRING)        | datasetId (STRING) | sourceBucket (STRING)  | sourceKey (STRING)    | description        |
