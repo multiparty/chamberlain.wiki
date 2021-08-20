@@ -1,4 +1,4 @@
-Chamberlain is a server responsible for sending requests to initiate workflows. It has a database and few end points to interact with the database. Look at the [[Chamberlain API]] for more. 
+Chamberlain is a server responsible for sending requests to initiate [Congregation](https://github.com/multiparty/congregation) workflows. It has a database and few end points to interact with the database. Look at the [[Chamberlain API]] for more. 
 
 To get started with chamberlain, first you will need to host and populate the database you will be using. See the instructions at [[Hosting and Populating the Database]] to do that.
 
