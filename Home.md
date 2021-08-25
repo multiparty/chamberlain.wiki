@@ -22,7 +22,6 @@ To submit a workflow, send the following `POST` request to the endpoint below to
 **request payload:**
 ```
 {
-    "workflow_name": "{some unique name (you will see an error if your workflow name already exists)}",
     "party_count": {number of parties},
     "party_list": [{list of party IDs}],
     "dataset_id": "{datasetId to run workflow over}",
