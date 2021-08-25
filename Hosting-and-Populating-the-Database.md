@@ -7,7 +7,9 @@ Before running chamberlain, you will need to host and populate a database for it
     1. Click the "Easy create" option on top, and select "MySQL" for the engine type. 
     2. For now, we use a free tier instance size, but please change this to fit your needs.
     3. Name your database and set your username and password. 
-    4. Click "Create".
+    4. In the "Connectivity" section, click "Yes" for Public Access.
+    5. For VPC security groups, select a security group that allows inbound traffic from whatever IPs need to access your database (i.e. your machine and the chamberlain server at the very least).
+    6. Click "Create".
 4. If you had AWS generate the password for you, please make sure to **click "View credentials details"** in the blue loading box at the top of the screen to copy your password.
 5. You can now access this database via the terminal.
     1. Click the database you just created and look under the "Connectivity and security" tab to find the database endpoint and port.
@@ -20,29 +22,49 @@ Before running chamberlain, you will need to host and populate a database for it
 2. The following are the tables that will be created:
 
 `cardinals` (all existing cardinal servers and their internal IDs):
-| cardinalId (STRING) | cardinalIp (STRING)   | description (STRING)     |
-| ------------------- | ----------------------| ------------------------ |
-| {some unique string}| {IP address/host name}| {some description string}|
+| Field       | Type          | Description |
+|-------------|---------------|-------------|
+| cardinalId  | varchar(45)   | user-provided unique ID for cardinal server |
+| cardinalIp  | varchar(1000) | IP address of cardinal server |
+| description | varchar(1000) | metadata about this server |
+| destination | varchar(45)   | name of public-read S3 bucket where results from this cardinal are sent |
 
 `datasets` (all available datasets and their schemas):
-| id (INT)            | pid (INT)      | datasetId (STRING) | datasetSchema (STRING)                   | backend (STRING) | parameters {STRING}                    | description (STRING)       |
-| ------------------- | -------------- |------------------- | ---------------------------------------- | ---------------- | -------------------------------------- | -------------------------- |
-| {unique id of entry}| {party number} |{some unique string}| {comma-separated column names of dataset}| {name of backend}| {comma separated string of parameters} |{dataset description string}| 
+| Field         | Type          | Description |
+|---------------|---------------|-------------|
+| id            | int           | auto-incremented ID of dataset internally |
+| datasetId     | varchar(45)   | user-provided identifier of dataset (some unique string) |
+| datasetSchema | varchar(1000) | comma-separated string of dataset column names |
+| backend       | varchar(1000) | which MPC backend was used to generate this dataset |
+| parameters    | varchar(1000) | any special parameters that were used when generating the dataset (JSON string) |
+| description   | varchar(1000) | metadata |
 
-`workflow` (all available workflows):
-| id (INT)            | workflowId (STRING) | operationName (STRING)        | datasetId (STRING) | sourceBucket (STRING)  | sourceKey (STRING)    | description        |
-| ------------------- | ------------------- | ------------------------------|------------------- | ---------------------  | --------------------- | ----------------------- |
-| {unique id of entry}| {unique string}     | {which operation (e.g. "sum")}|{some unique string}| {cloud provider bucket}| {data path on bucket} | {some description string}|
+`workflows` (all available workflows):
+| Field         | Type          | Description |
+|---------------|---------------|-------------|
+| id            | int           | auto-incremented ID of workflow internally |
+| workflowId    | varchar(45)   | user-provided identifier of workflow (some unique string) |
+| operationName | varchar(45)   | what operation this workflow represents |
+| datasetId     | varchar(45)   | which dataset this workflow runs over |
+| sourceBucket  | varchar(1000) | bucket that the workflow file is stored in |
+| sourceKey     | varchar(1000) | filepath within bucket where workflow file is stored |
+| description   | varchar(1000) | metadata |
 
 `workflowRelationships` (which workflows can be run on which datasets):
-| workflowRelationshipId (STRING)| datasetId (STRING)    | workflowId (STRING)   | description (STRING)    |
-| ------------------------------ | --------------------- | --------------------  | ----------------------- |
-| {unique string}                | {ID of dataset}       | {internal ID workflow}|{some description string}|
+| Field                  | Type          | Description |
+|------------------------|---------------|-------------|
+| workflowRelationshipId | varchar(45)   | auto-incremented ID of row interally |
+| datasetId              | varchar(45)   | dataset that is being used |
+| workflowId             | varchar(45)   | workflow that is being used |
+| description            | varchar(1000) | metadata |
 
 `storageRelationships` (which cardinal servers have access to which datasets):
-| storageRelationshipId (STRING) | datasetId (STRING)    | cardinals (STRING)                     | description (STRING)     |      
-| ------------------------------ | --------------------- | -------------------------------------- | ------------------------ | 
-| {unique string}                | {ID of dataset}       | {comma separated string of cardinalIds}| {some description string}| 
+| Field                 | Type          | Description |
+|-----------------------|---------------|-------------|
+| storageRelationshipId | int           | auto-incremented ID of row internally |
+| datasetId             | varchar(45)   | which dataset this row refers to |
+| cardinals             | varchar(1000) | which cardinals have access to this dataset |
+| description           | varchar(1000) | metadata |
 
 3. For **each** of these tables, prepare a **separate .csv or .xlsx file** where the headers match the table's column names, that includes all the rows you would like to include in the database. The `cardinals` and `storageRelationship` tables are especially important for running workflows with cardinal. `cardinals` should be filled in or updated with the IPs of your active deployments of cardinal.
 4. Open a terminal and make sure you are in the top level directory of the chamberlain repo. Make sure you have a .env file here, filled out as shown below and then run the following command on each of your .csv/.xlsx files to populate the database:
