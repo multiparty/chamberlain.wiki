@@ -20,5 +20,5 @@ Now you are ready to run chamberlain. To run chamberlain locally:
 
 While running chamberlain locally is enough to get a workflow started, you will need to deploy chamberlain to receive profiling information back from cardinal servers when jobs are finished. This [article](https://medium.com/techfront/step-by-step-visual-guide-on-deploying-a-flask-application-on-aws-ec2-8e3e8b82c4f7) provides instructions for how to deploy chamberlain onto an Amazon EC2 instance (instead of using their toy app, simply clone this repo and use the wsgi in it instead).
 
-
+Once chamberlain is running, you can interact with it using the API, which exposes endpoints to view and alter the chamberlain database and to submit workflow requests. Alternatively you can run the chamberlain client provided in this repo. The current state of the client only allows the user to view the database contents and submit workflow requests. See [[Chamberlain UI]] to learn how to run the client locally.
 
