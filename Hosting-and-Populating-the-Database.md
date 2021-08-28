@@ -1,5 +1,31 @@
 Before running chamberlain, you will need to host and populate a database for it. Below are the instructions for how to host the database on AWS's RDS service.
 
+## Upload your workflow files.
+Before creating and populating your database, you should make sure that your workflow files (i.e. the Python files with your Congregation code) are stored at the appropriate storage location.  Currently, the cardinal-chamberlain system expects the workflow files to be in a publicly readable Amazon S3 bucket, so below are the steps to creating the bucket and uploading files to it.
+1. Log into your AWS console.
+2. In the "Services" menu, click "S3."
+3. Click "Create Bucket" at the top if you don't already have a bucket you want to use. (The name of this bucket may be referred to as the "source_bucket" in cardinal workflows)
+4. Click into the bucket and go to the "Permissions" tab. 
+    1. Under the "Block public access" section, click "Edit," uncheck "Block all public access," and click "Save."
+    2. Under the "Bucket policy" section, click "Edit," enter the inline policy below, and click "Save." (This policy allows public read but NOT public write)
+    ```
+    {
+        "Version": "2008-10-17",
+        "Statement": [
+            {
+                "Sid": "AllowPublicRead",
+                "Effect": "Allow",
+                "Principal": {
+                    "AWS": "*"
+                },
+                "Action": "s3:GetObject",
+                "Resource": "arn:aws:s3:::cardinal-output/*"
+            }
+        ]
+    }
+    ```
+5. Go back to the "Objects" tab and click "Upload." Then click either "Add files" or "Add folder" to add your workflow files to this bucket. (The file path of workflow file within the bucket will be referred to as its "source_key" in cardinal workflows)
+
 ## Hosting the Database
 1. Log into your AWS account and navigate to the RDS section. (make sure your account has full RDS permissions)
 2. Click "Databases" on the lefthand menu.
