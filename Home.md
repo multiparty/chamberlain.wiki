@@ -13,20 +13,12 @@ MYSQL_PASSWORD= "{password}"
 MYSQL_DB= "{database name}"
 ```
 
-Now you are ready to run chamberlain. Currently, chamberlain is being run locally for testing - it has not yet been deployed anywhere. You can run the server locally by running `python wsgi.py` in the terminal, after navigating to the top level directory of the chamberlain repo.
+Now you are ready to run chamberlain. To run chamberlain locally:
+- Navigate to the top level directory of the chamberlain repo in your terminal
+- Make sure you are using Pyhton 3 and then run `pip install -r requirements.txt` to install the required packages/libraries
+- Run `python3 wsgi.py`
 
-To submit a workflow, send the following `POST` request to the endpoint below to your chamberlain server:
+While running chamberlain locally is enough to get a workflow started, you will need to deploy chamberlain to receive profiling information back from cardinal servers when jobs are finished. This [article](https://medium.com/techfront/step-by-step-visual-guide-on-deploying-a-flask-application-on-aws-ec2-8e3e8b82c4f7) provides instructions for how to deploy chamberlain onto an Amazon EC2 instance (instead of using their toy app, simply clone this repo and use the wsgi in it instead).
 
-**endpoint:** `/api/submit`
-
-**request payload:**
-```
-{
-    "party_count": {number of parties},
-    "party_list": [{list of party IDs}],
-    "dataset_id": "{datasetId to run workflow over}",
-    "operation": "{operation to run (e.g. "sum")}"
-}
-```
 
 
