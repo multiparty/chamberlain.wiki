@@ -92,7 +92,20 @@ Before creating and populating your database, you should make sure that your wor
 | cardinals             | varchar(1000) | which cardinals have access to this dataset |
 | description           | varchar(1000) | metadata |
 
-3. For **each** of these tables, prepare a **separate .csv or .xlsx file** where the headers match the table's column names, that includes all the rows you would like to include in the database. The `cardinals` and `storageRelationship` tables are especially important for running workflows with cardinal. `cardinals` should be filled in or updated with the IPs of your active deployments of cardinal.
+`runningJobs` (INTERNAL: used to keep track of jobs and their profiling stats)
+ Field          | Type          | Description |
+|----------------|---------------|-------------|
+| id             | int           | auto-incremented ID of job internally |
+| workflowName   | varchar(45)   | auto-generated name of workflow |
+| cardinals      | varchar(1000) | comma-separated string of cardinal IDs that are running this job |
+| datasetId      | varchar(45)   | which dataset is being used |
+| operation      | varchar(45)   | which operation is being run |
+| cpuUsage       | float         | how many nanocores were being used in the workflow on average (only if cardinal was on profiling mode) |
+| memoryUsage    | float         | how many Ki of memory were being used in the workflow on average (only if cardinal was on profiling mode) |
+| runTime        | float         | how long the computation took in minutes (only if cardinal was on profiling mode) |
+| submittedStats | int           | how many parties submitted stats |
+
+3. For **each** of these tables **except the runningJobs table**, prepare a **separate .csv or .xlsx file** where the headers match the table's column names, that includes all the rows you would like to include in the database. The `cardinals` and `storageRelationship` tables are especially important for running workflows with cardinal. `cardinals` should be filled in or updated with the IPs of your active deployments of cardinal.
 4. Open a terminal and make sure you are in the top level directory of the chamberlain repo. Make sure you have a .env file here, filled out as shown below and then run the following command on each of your .csv/.xlsx files to populate the database:
 
 **.env file:**
