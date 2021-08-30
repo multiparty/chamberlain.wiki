@@ -9,7 +9,6 @@ This will send requests to start a workflow and cardinals
 request format: 
 ```
 {
-  "workflow_name": "test-workflow",
   "party_count": 3,
   "party_list": [1,2,3],
   "dataset_id": "HRI107",
@@ -50,7 +49,7 @@ response:
 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -80,7 +79,7 @@ request format:
 response: 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -104,7 +103,7 @@ This will delete the entry with the `workflowId` in the `workflows` table in the
 response: 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -133,7 +132,7 @@ response:
 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -163,7 +162,7 @@ request format:
 response: 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -187,7 +186,7 @@ This will delete the entries with the `datasetId` in the `datasets` table in the
 response: 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -204,14 +203,15 @@ request format:
 {
   "cardinalId":"cardinal007",
   "cardinalIp": "12.334.56.78",
-  "description": "some description"
+  "description": "some description",
+  "destination": "bucket-name"
 }
 ```
 response: 
 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -241,7 +241,7 @@ request format:
 response: 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -265,7 +265,7 @@ This will delete the entry with the `cardinalId` in the `cardinals` table in the
 response: 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -281,7 +281,6 @@ This will insert into the `workflowRelationships` table in the database
 request format: 
 ```
 {
-  "workflowRelationshipId":"WR007",
   "datasetId": "HRI001",
   "workflowId": "WK103",
   "description": "some description"
@@ -291,7 +290,7 @@ response:
 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -322,7 +321,7 @@ request format:
 response: 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -346,7 +345,7 @@ This will delete the entry with the `workflowRelationshipId` in the `workflowRel
 response: 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -371,7 +370,7 @@ response:
 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -401,7 +400,7 @@ request format:
 response: 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
 
@@ -425,6 +424,6 @@ This will delete the entry with the `storageRelationshipId` in the `storageRelat
 response: 
 ```
 {
-  "MSG" : "successfull"
+  "MSG" : "successful"
 }
 ```
